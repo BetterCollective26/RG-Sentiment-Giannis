@@ -1,0 +1,605 @@
+<div id="rg-key-findings-widget">
+  <style>
+    #rg-key-findings-widget {
+      font-family: Arial, Helvetica, sans-serif;
+      max-width: 980px;
+      margin: 30px auto;
+      color: #122033;
+    }
+
+    #rg-key-findings-widget * {
+      box-sizing: border-box;
+    }
+
+    .rg-card {
+      background: #ffffff;
+      border: 1px solid #c9e3f8;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 14px 35px rgba(15, 54, 97, 0.14);
+    }
+
+    .rg-header {
+      background: linear-gradient(135deg, #042f63 0%, #064879 48%, #006fbd 100%);
+      padding: 26px 28px;
+      color: #ffffff;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .rg-header::before {
+      content: "";
+      position: absolute;
+      width: 320px;
+      height: 320px;
+      right: -120px;
+      top: -150px;
+      background: rgba(255, 255, 255, 0.11);
+      border-radius: 50%;
+    }
+
+    .rg-header::after {
+      content: "";
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      left: -90px;
+      bottom: -130px;
+      background: rgba(0, 168, 232, 0.22);
+      border-radius: 50%;
+    }
+
+    .rg-brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .rg-logo-box {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #ffffff;
+      border: 1px solid rgba(6, 72, 121, 0.14);
+      border-radius: 12px;
+      padding: 8px 12px;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+      max-width: 185px;
+      min-height: 52px;
+      line-height: 0;
+    }
+
+    .rg-logo-img {
+      display: block;
+      width: 145px;
+      max-width: 100%;
+      height: auto;
+      object-fit: contain;
+    }
+
+    .rg-download-btn {
+      border: 0;
+      background: #ffffff;
+      color: #064879;
+      font-weight: 800;
+      font-size: 13px;
+      padding: 10px 15px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.14);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .rg-download-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.22);
+    }
+
+    .rg-title {
+      margin: 22px 0 8px;
+      font-size: clamp(28px, 4vw, 42px);
+      line-height: 1.05;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      position: relative;
+      z-index: 2;
+    }
+
+    .rg-subtitle {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.55;
+      max-width: 760px;
+      color: rgba(255, 255, 255, 0.9);
+      position: relative;
+      z-index: 2;
+    }
+
+    .rg-table {
+      width: 100%;
+      background: #ffffff;
+    }
+
+    .rg-table-head,
+    .rg-row {
+      display: grid;
+      grid-template-columns: minmax(260px, 1fr) 360px;
+      align-items: center;
+    }
+
+    .rg-table-head {
+      background: #f3f8fd;
+      border-bottom: 1px solid #c9e3f8;
+      color: #0c315b;
+      font-size: 13px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .rg-cell {
+      padding: 17px 24px;
+    }
+
+    .rg-row {
+      min-height: 66px;
+      border-bottom: 1px solid #e4eff9;
+      transition: background 0.22s ease, transform 0.22s ease;
+    }
+
+    .rg-row:nth-child(even):not(.rg-section) {
+      background: #f7fbff;
+    }
+
+    .rg-row:hover:not(.rg-section) {
+      background: #edf7ff;
+      transform: translateX(3px);
+    }
+
+    .rg-metric-wrap {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .rg-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      font-weight: 900;
+      color: #ffffff;
+      flex-shrink: 0;
+      box-shadow: 0 8px 16px rgba(4, 72, 121, 0.16);
+    }
+
+    .rg-metric {
+      font-size: 15px;
+      font-weight: 800;
+      color: #172b45;
+    }
+
+    .rg-figure {
+      display: grid;
+      grid-template-columns: 96px 1fr;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .rg-value {
+      color: #063365;
+      font-size: 18px;
+      font-weight: 900;
+      white-space: nowrap;
+      text-align: right;
+    }
+
+    .rg-section {
+      grid-template-columns: 1fr;
+      background: linear-gradient(90deg, #e7f4ff 0%, #f5fbff 100%);
+      border-top: 1px solid #c9e3f8;
+      border-bottom: 1px solid #c9e3f8;
+      min-height: 56px;
+    }
+
+    .rg-section .rg-cell {
+      padding: 16px 24px;
+      color: #064879;
+      font-weight: 900;
+      font-size: 15px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .rg-bar-track {
+      display: block;
+      width: 100%;
+      height: 20px;
+      background: #d7e7f7;
+      border-radius: 999px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: inset 0 1px 3px rgba(5, 45, 85, 0.16);
+    }
+
+    .rg-bar-fill {
+      display: block;
+      width: 0%;
+      height: 100%;
+      min-width: 8px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #062f5f 0%, #0b4f96 55%, #1470d4 100%);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.28),
+        0 2px 7px rgba(8, 56, 107, 0.28);
+      position: relative;
+      transition: width 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .rg-bar-fill::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 8px;
+      right: 8px;
+      bottom: 2px;
+      border-radius: 999px;
+      background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.08),
+        rgba(255, 255, 255, 0.32),
+        rgba(255, 255, 255, 0.08)
+      );
+      pointer-events: none;
+    }
+
+    .rg-total-row {
+      background: #ffffff;
+    }
+
+    .rg-total-row .rg-figure {
+      grid-template-columns: 1fr;
+      justify-items: start;
+    }
+
+    .rg-total-row .rg-value {
+      font-size: 24px;
+      color: #006fbd;
+      text-align: left;
+    }
+
+    .rg-footer {
+      padding: 15px 24px;
+      background: #f8fbff;
+      color: #5c6f82;
+      font-size: 12px;
+      line-height: 1.45;
+      border-top: 1px solid #c9e3f8;
+    }
+
+    @media (max-width: 720px) {
+      #rg-key-findings-widget {
+        margin: 20px auto;
+      }
+
+      .rg-header {
+        padding: 22px 18px;
+      }
+
+      .rg-brand-row {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .rg-logo-box {
+        padding: 7px 10px;
+        max-width: 170px;
+        min-height: 48px;
+      }
+
+      .rg-logo-img {
+        width: 132px;
+      }
+
+      .rg-download-btn {
+        width: 100%;
+      }
+
+      .rg-table {
+        overflow-x: auto;
+      }
+
+      .rg-table-head,
+      .rg-row {
+        grid-template-columns: minmax(230px, 1fr) 320px;
+        min-width: 700px;
+      }
+
+      .rg-cell {
+        padding: 15px 16px;
+      }
+
+      .rg-section .rg-cell {
+        padding: 15px 16px;
+      }
+    }
+  </style>
+
+  <div class="rg-card">
+    <div class="rg-header">
+      <div class="rg-brand-row">
+        <div class="rg-logo-box" aria-label="RotoGrinders logo">
+          <img
+            class="rg-logo-img"
+            src="https://i.postimg.cc/PrcJnQtK/RG-logo-Fn.png"
+            alt="RotoGrinders logo"
+            loading="eager"
+            decoding="async"
+          >
+        </div>
+
+        <button class="rg-download-btn" id="rgDownloadCsv" type="button">
+          Download CSV
+        </button>
+      </div>
+
+      <h2 class="rg-title">Key Findings at a Glance</h2>
+
+      <p class="rg-subtitle">
+        A quick breakdown of the Reddit comment analysis, showing the leading emotions and overall sentiment among non-neutral comments.
+      </p>
+    </div>
+
+    <div class="rg-table">
+      <div class="rg-table-head">
+        <div class="rg-cell">Metric</div>
+        <div class="rg-cell">Figure</div>
+      </div>
+
+      <div id="rgTableBody"></div>
+    </div>
+
+    <div class="rg-footer">
+      Percentages are based on non-neutral emotion and sentiment classifications.
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const data = [
+        {
+          type: "metric",
+          label: "Total comments analyzed",
+          value: "14,371",
+          rawValue: 14371,
+          icon: "💬",
+          color: "#006fbd"
+        },
+        {
+          type: "section",
+          label: "Emotion Breakdown (non-neutral)"
+        },
+        {
+          type: "percentage",
+          label: "Surprise",
+          value: 26.64,
+          icon: "😲",
+          color: "#14a9eb"
+        },
+        {
+          type: "percentage",
+          label: "Anger",
+          value: 20.62,
+          icon: "😠",
+          color: "#f26122"
+        },
+        {
+          type: "percentage",
+          label: "Disgust",
+          value: 18.85,
+          icon: "🤢",
+          color: "#41b463"
+        },
+        {
+          type: "percentage",
+          label: "Joy",
+          value: 14.56,
+          icon: "😊",
+          color: "#f2b400"
+        },
+        {
+          type: "percentage",
+          label: "Sadness",
+          value: 13.51,
+          icon: "😔",
+          color: "#5d79f2"
+        },
+        {
+          type: "percentage",
+          label: "Fear",
+          value: 5.82,
+          icon: "😨",
+          color: "#7358f4"
+        },
+        {
+          type: "section",
+          label: "Sentiment Breakdown (non-neutral)"
+        },
+        {
+          type: "percentage",
+          label: "Negative",
+          value: 62.93,
+          icon: "▼",
+          color: "#e24a4a"
+        },
+        {
+          type: "percentage",
+          label: "Positive",
+          value: 37.07,
+          icon: "▲",
+          color: "#12a66a"
+        }
+      ];
+
+      const tableBody = document.getElementById("rgTableBody");
+
+      function formatNumber(num) {
+        return Number(num).toLocaleString("en-US");
+      }
+
+      function animateNumber(el, endValue, suffix = "", duration = 900) {
+        const startTime = performance.now();
+
+        function update(currentTime) {
+          const progress = Math.min((currentTime - startTime) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          const currentValue = endValue * eased;
+
+          if (suffix === "%") {
+            el.textContent = currentValue.toFixed(2) + suffix;
+          } else {
+            el.textContent = formatNumber(Math.round(currentValue));
+          }
+
+          if (progress < 1) {
+            requestAnimationFrame(update);
+          }
+        }
+
+        requestAnimationFrame(update);
+      }
+
+      function createRow(item) {
+        if (item.type === "section") {
+          return `
+            <div class="rg-row rg-section">
+              <div class="rg-cell">${item.label}</div>
+            </div>
+          `;
+        }
+
+        if (item.type === "percentage") {
+          const safeValue = Math.max(0, Math.min(100, Number(item.value) || 0));
+
+          return `
+            <div class="rg-row">
+              <div class="rg-cell">
+                <div class="rg-metric-wrap">
+                  <span class="rg-icon" style="background:${item.color};">${item.icon}</span>
+                  <span class="rg-metric">${item.label}</span>
+                </div>
+              </div>
+
+              <div class="rg-cell rg-figure">
+                <span
+                  class="rg-value rg-animated-number"
+                  data-value="${safeValue}"
+                  data-type="percentage"
+                >0.00%</span>
+
+                <span class="rg-bar-track" title="${item.label}: ${safeValue.toFixed(2)}%">
+                  <span
+                    class="rg-bar-fill"
+                    data-target="${safeValue}"
+                    aria-label="${item.label}: ${safeValue.toFixed(2)}%"
+                  ></span>
+                </span>
+              </div>
+            </div>
+          `;
+        }
+
+        return `
+          <div class="rg-row rg-total-row">
+            <div class="rg-cell">
+              <div class="rg-metric-wrap">
+                <span class="rg-icon" style="background:${item.color};">${item.icon}</span>
+                <span class="rg-metric">${item.label}</span>
+              </div>
+            </div>
+
+            <div class="rg-cell rg-figure">
+              <span
+                class="rg-value rg-animated-number"
+                data-value="${item.rawValue}"
+                data-type="number"
+              >0</span>
+            </div>
+          </div>
+        `;
+      }
+
+      tableBody.innerHTML = data.map(createRow).join("");
+
+      function runAnimations() {
+        const widget = document.getElementById("rg-key-findings-widget");
+
+        widget.querySelectorAll(".rg-animated-number").forEach(function (el) {
+          const value = Number(el.getAttribute("data-value"));
+          const type = el.getAttribute("data-type");
+          animateNumber(el, value, type === "percentage" ? "%" : "");
+        });
+
+        widget.querySelectorAll(".rg-bar-fill").forEach(function (bar, index) {
+          const target = Number(bar.getAttribute("data-target")) || 0;
+
+          bar.style.width = "0%";
+
+          setTimeout(function () {
+            bar.style.width = target + "%";
+          }, 180 + (index * 80));
+        });
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", runAnimations);
+      } else {
+        runAnimations();
+      }
+
+      window.addEventListener("load", function () {
+        document.querySelectorAll("#rg-key-findings-widget .rg-bar-fill").forEach(function (bar) {
+          const target = Number(bar.getAttribute("data-target")) || 0;
+          bar.style.width = target + "%";
+        });
+      });
+
+      document.getElementById("rgDownloadCsv").addEventListener("click", function () {
+        const csvRows = [["Metric", "Figure"]];
+
+        data.forEach(function (item) {
+          if (item.type === "section") {
+            csvRows.push([item.label, ""]);
+          } else if (item.type === "percentage") {
+            csvRows.push([item.label, item.value.toFixed(2) + "%"]);
+          } else {
+            csvRows.push([item.label, item.value]);
+          }
+        });
+
+        const csvContent = csvRows
+          .map(row => row.map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(","))
+          .join("\n");
+
+        const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+
+        link.href = url;
+        link.download = "rotogrinders-key-findings.csv";
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+      });
+    })();
+  </script>
+</div>
